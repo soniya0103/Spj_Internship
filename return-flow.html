@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SoundArc ProBuds X1 — Return Portal</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="store-topbar">
+    <div class="store-topbar-inner">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <span>Your Orders</span>
+        <span class="sep">&rsaquo;</span>
+        <span>SoundArc ProBuds X1</span>
+        <span class="sep">&rsaquo;</span>
+        <span class="current">Return Decision</span>
+      </nav>
+      <div class="store-trust-tag">7-Day Return Window Open</div>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <section class="return-shell" aria-label="Mock return request portal">
+      <div class="return-progress">
+        <span>Order #SA-2049 &middot; Delivered Today</span>
+        <span id="step-indicator" class="return-step-pill active">Step 1 of 3</span>
+      </div>
+
+      <div class="return-product-mini">
+        <img src="images/product-arrived.jpg" alt="SoundArc ProBuds X1 delivered earphones" />
+        <div>
+          <div class="return-mini-title">SoundArc ProBuds X1 True Wireless Earbuds</div>
+          <div class="return-mini-meta">Paid: &#8377;2,000 &middot; Eligible for 7-day return &amp; refund</div>
+        </div>
+      </div>
+
+      <div id="return-error" class="return-error" role="alert"></div>
+
+      <!-- Step 1: Initiate Return or Keep -->
+      <div id="step-1" class="return-step-panel active">
+        <h1 class="return-step-heading">What would you like to do with this order?</h1>
+        <p class="return-step-desc">
+          Based on the delivery experience you just reviewed on the previous screen, suppose you open your order page. Choose whether to start a return request or keep the earphones.
+        </p>
+        <div class="return-actions">
+          <button type="button" id="btn-start-return" class="btn btn-buy">Start Return Request</button>
+          <button type="button" id="btn-keep-item" class="btn btn-secondary-outline">Keep Earphones (Skip Return)</button>
+        </div>
+      </div>
+
+      <!-- Step 2: Select Reason & Return Packaging Check -->
+      <div id="step-2" class="return-step-panel">
+        <h2 class="return-step-heading">Select Return Reason &amp; Confirm Packaging</h2>
+        <p class="return-step-desc">Please choose the reason that best fits the scenario and confirm the standard pickup terms.</p>
+
+        <div class="reason-list" role="radiogroup" aria-label="Return reason">
+          <label class="reason-option">
+            <input type="radio" name="return_reason" value="all_issues" />
+            <span>Sound, build, and comfort did not match expectations (all of the above)</span>
+          </label>
+          <label class="reason-option">
+            <input type="radio" name="return_reason" value="sound_quality" />
+            <span>Sound quality is thinner / less bass-rich than expected</span>
+          </label>
+          <label class="reason-option">
+            <input type="radio" name="return_reason" value="build_quality" />
+            <span>Build feels cheaper / more plasticky than shown</span>
+          </label>
+          <label class="reason-option">
+            <input type="radio" name="return_reason" value="comfort_fit" />
+            <span>Fit in ears is less comfortable or secure</span>
+          </label>
+        </div>
+
+        <div class="checklist-box">
+          <div class="checklist-title">Standard Pickup Requirements</div>
+          <label class="check-item">
+            <input type="checkbox" id="chk-box" />
+            <span>I will repack the earphones in the original box with all 3 pairs of ear tips and the USB-C cable.</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" id="chk-refund" />
+            <span>I understand pickup takes 2–3 business days and the &#8377;2,000 refund is processed after quality check.</span>
+          </label>
+        </div>
+
+        <div class="return-actions">
+          <button type="button" id="btn-to-step-3" class="btn btn-buy">Continue to Pickup Slot</button>
+          <button type="button" id="btn-cancel-s2" class="btn btn-secondary-outline">Cancel Return &amp; Keep Item</button>
+        </div>
+      </div>
+
+      <!-- Step 3: Pickup Slot & Final Submit -->
+      <div id="step-3" class="return-step-panel">
+        <h2 class="return-step-heading">Schedule Pickup &amp; Submit Return</h2>
+        <p class="return-step-desc">Choose a doorstep pickup window to complete your return request.</p>
+
+        <label for="pickup-slot" class="section-subtitle" style="display:block;">Preferred Pickup Window</label>
+        <select id="pickup-slot" class="slot-select">
+          <option value="">-- Select a pickup slot --</option>
+          <option value="tomorrow_am">Tomorrow, 10:00 AM – 2:00 PM</option>
+          <option value="tomorrow_pm">Tomorrow, 2:00 PM – 6:00 PM</option>
+          <option value="day_after">In 2 days, 10:00 AM – 6:00 PM</option>
+        </select>
+
+        <div class="return-actions">
+          <button type="button" id="btn-submit-return" class="btn btn-buy">Confirm &amp; Submit Return</button>
+          <button type="button" id="btn-cancel-s3" class="btn btn-secondary-outline">Cancel Return &amp; Keep Item</button>
+        </div>
+      </div>
+
+      <!-- Completion Screen -->
+      <div id="step-done" class="return-step-panel">
+        <div id="summary-box" class="return-summary-box">
+          <h2 id="done-title" class="return-step-heading"></h2>
+          <p id="done-desc" class="return-step-desc" style="margin-bottom: 8px;"></p>
+          <div style="font-size: 0.8rem; color: var(--text-secondary);">
+            Recorded status: <span id="done-code" class="return-code-pill"></span>
+          </div>
+        </div>
+        <p class="arrival-footer-note" style="margin-bottom: 0;">
+          Please proceed to the remaining survey questions below.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var startTime = Date.now();
+      var state = {
+        initiated: false,
+        stepsCompleted: 0,
+        outcome: "in_progress",
+        reason: "",
+        elapsedSeconds: 0
+      };
+
+      var indicator = document.getElementById("step-indicator");
+      var errorBox = document.getElementById("return-error");
+      var panels = {
+        s1: document.getElementById("step-1"),
+        s2: document.getElementById("step-2"),
+        s3: document.getElementById("step-3"),
+        done: document.getElementById("step-done")
+      };
+
+      function showError(msg) {
+        if (!msg) {
+          errorBox.classList.remove("visible");
+          errorBox.textContent = "";
+        } else {
+          errorBox.textContent = msg;
+          errorBox.classList.add("visible");
+        }
+      }
+
+      function showPanel(key, badgeText) {
+        Object.keys(panels).forEach(function (k) {
+          panels[k].classList.toggle("active", k === key);
+        });
+        if (badgeText) {
+          indicator.textContent = badgeText;
+        }
+        showError("");
+      }
+
+      function emitProgress(tag) {
+        state.elapsedSeconds = Math.max(1, Math.round((Date.now() - startTime) / 1000));
+        var statusTag = tag || (state.outcome.toUpperCase() + "-S" + state.stepsCompleted + "-" + state.elapsedSeconds + "S");
+        if (window.parent && window.parent !== window) {
+          window.parent.postMessage({
+            type: "soundarc_return_flow",
+            initiated: state.initiated,
+            stepsCompleted: state.stepsCompleted,
+            outcome: state.outcome,
+            reason: state.reason,
+            elapsedSeconds: state.elapsedSeconds,
+            statusCode: statusTag
+          }, "*");
+        }
+      }
+
+      function finishFlow(outcome, title, desc) {
+        state.outcome = outcome;
+        state.elapsedSeconds = Math.max(1, Math.round((Date.now() - startTime) / 1000));
+
+        var box = document.getElementById("summary-box");
+        box.classList.toggle("kept", outcome !== "submitted");
+        document.getElementById("done-title").textContent = title;
+        document.getElementById("done-desc").textContent = desc;
+
+        var tag = outcome.toUpperCase() + "-S" + state.stepsCompleted + "-" + state.elapsedSeconds + "S";
+        document.getElementById("done-code").textContent = tag;
+        showPanel("done", "Completed");
+        emitProgress(tag);
+      }
+
+      emitProgress();
+
+      document.getElementById("btn-start-return").addEventListener("click", function () {
+        state.initiated = true;
+        state.stepsCompleted = 1;
+        state.outcome = "started_step1";
+        showPanel("s2", "Step 2 of 3");
+        emitProgress();
+      });
+
+      document.getElementById("btn-keep-item").addEventListener("click", function () {
+        state.initiated = false;
+        state.stepsCompleted = 0;
+        finishFlow(
+          "kept_initial",
+          "You chose to keep the earphones",
+          "No return request was started."
+        );
+      });
+
+      document.getElementById("btn-to-step-3").addEventListener("click", function () {
+        var selectedReason = document.querySelector('input[name="return_reason"]:checked');
+        var chkBox = document.getElementById("chk-box").checked;
+        var chkRefund = document.getElementById("chk-refund").checked;
+
+        if (!selectedReason) {
+          showError("Please select a return reason to continue.");
+          return;
+        }
+        if (!chkBox || !chkRefund) {
+          showError("Please confirm both standard pickup requirements to continue.");
+          return;
+        }
+
+        state.reason = selectedReason.value;
+        state.stepsCompleted = 2;
+        state.outcome = "completed_step2";
+        showPanel("s3", "Step 3 of 3");
+        emitProgress();
+      });
+
+      document.getElementById("btn-cancel-s2").addEventListener("click", function () {
+        finishFlow(
+          "abandoned_step2",
+          "Return request cancelled",
+          "You cancelled the return during packaging confirmation and kept the earphones."
+        );
+      });
+
+      document.getElementById("btn-submit-return").addEventListener("click", function () {
+        var slot = document.getElementById("pickup-slot").value;
+        if (!slot) {
+          showError("Please select a pickup window before submitting.");
+          return;
+        }
+        state.stepsCompleted = 3;
+        finishFlow(
+          "submitted",
+          "Return request submitted",
+          "Your simulated return request and doorstep pickup have been scheduled."
+        );
+      });
+
+      document.getElementById("btn-cancel-s3").addEventListener("click", function () {
+        finishFlow(
+          "abandoned_step3",
+          "Return request cancelled",
+          "You cancelled the return before scheduling pickup and kept the earphones."
+        );
+      });
+    })();
+  </script>
+</body>
+</html>
