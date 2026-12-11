@@ -5,9 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SoundArc ProBuds X1 | Return Portal</title>
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="storefront.css" />
 </head>
 <body>
-  <header class="store-topbar">
+  <header>
+    <!-- Store header (visual only, identical on every page) -->
+    <div class="store-header" aria-hidden="true">
+      <div class="store-header-inner">
+        <div class="store-logo">SoundArc Audio</div>
+        <div class="store-links"><span>Earbuds</span><span>Headphones</span><span>Support</span></div>
+      </div>
+    </div>
+    <div class="store-topbar">
     <div class="store-topbar-inner">
       <nav class="breadcrumb" aria-label="Breadcrumb">
         <span>Your Orders</span>
@@ -17,6 +26,7 @@
         <span class="current">Return Decision</span>
       </nav>
       <div class="store-trust-tag">7-Day Return Window Open</div>
+    </div>
     </div>
   </header>
 
@@ -57,19 +67,19 @@
         <div class="reason-list" role="radiogroup" aria-label="Return reason">
           <label class="reason-option">
             <input type="radio" name="return_reason" value="all_issues" />
-            <span>Sound, build, and comfort did not match expectations (all of the above)</span>
+            <span>Sound quality, build quality, and comfort (all of these)</span>
           </label>
           <label class="reason-option">
             <input type="radio" name="return_reason" value="sound_quality" />
-            <span>Sound quality is thinner / less bass-rich than expected</span>
+            <span>Sound quality</span>
           </label>
           <label class="reason-option">
             <input type="radio" name="return_reason" value="build_quality" />
-            <span>Build feels cheaper / more plasticky than shown</span>
+            <span>Build quality</span>
           </label>
           <label class="reason-option">
             <input type="radio" name="return_reason" value="comfort_fit" />
-            <span>Fit in ears is less comfortable or secure</span>
+            <span>Comfort and fit</span>
           </label>
         </div>
 
@@ -115,9 +125,6 @@
         <div id="summary-box" class="return-summary-box">
           <h2 id="done-title" class="return-step-heading"></h2>
           <p id="done-desc" class="return-step-desc" style="margin-bottom: 8px;"></p>
-          <div style="font-size: 0.8rem; color: var(--text-secondary);">
-            Recorded status: <span id="done-code" class="return-code-pill"></span>
-          </div>
         </div>
         <p class="arrival-footer-note" style="margin-bottom: 0;">
           Please proceed to the remaining survey questions below.
@@ -194,7 +201,6 @@
         document.getElementById("done-desc").textContent = desc;
 
         var tag = outcome.toUpperCase() + "-S" + state.stepsCompleted + "-" + state.elapsedSeconds + "S";
-        document.getElementById("done-code").textContent = tag;
         showPanel("done", "Completed");
         emitProgress(tag);
       }
